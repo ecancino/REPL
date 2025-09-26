@@ -1,0 +1,20 @@
+{
+  "name": "REPL",
+  "packageManager": "yarn@4.6.0",
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "@yarnpkg/sdks": "^3.2.3",
+    "typescript": "^5.9.2",
+    "vitest": "3.2.4"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "type": "module"
+}
