@@ -1,6 +1,14 @@
 import { z } from "zod";
 
-export function parseUser(input: unknown) {
-  const User = z.object({ id: z.string().uuid(), name: z.string().min(1) });
+/**
+ * Parses and validates user input using Zod schema.
+ * @param input - The unknown input to parse and validate
+ * @returns The parsed and validated user object
+ */
+export const parseUser = (input: unknown): { id: string; name: string } => {
+  const User = z.object({
+    id: z.uuid(),
+    name: z.string().min(3),
+  });
   return User.parse(input);
-}
+};
