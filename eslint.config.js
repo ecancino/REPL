@@ -6,9 +6,12 @@ import jsdocPlugin from "eslint-plugin-jsdoc";
 import preferArrowPlugin from "eslint-plugin-prefer-arrow";
 import sonarjsPlugin from "eslint-plugin-sonarjs";
 import unicornPlugin from "eslint-plugin-unicorn";
+import prettierPlugin from "eslint-plugin-prettier";
+import prettierConfig from "eslint-config-prettier";
 
 export default [
   js.configs.recommended,
+  prettierConfig,
   {
     files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
@@ -30,14 +33,15 @@ export default [
         exports: "readonly",
       },
     },
-    plugins: {
-      "@typescript-eslint": typescript,
-      import: importPlugin,
-      jsdoc: jsdocPlugin,
-      "prefer-arrow": preferArrowPlugin,
-      sonarjs: sonarjsPlugin,
-      unicorn: unicornPlugin,
-    },
+      plugins: {
+        "@typescript-eslint": typescript,
+        import: importPlugin,
+        jsdoc: jsdocPlugin,
+        "prefer-arrow": preferArrowPlugin,
+        sonarjs: sonarjsPlugin,
+        unicorn: unicornPlugin,
+        prettier: prettierPlugin,
+      },
     rules: {
       // TypeScript specific rules
       "@typescript-eslint/no-unused-vars": [
@@ -194,6 +198,9 @@ export default [
       "unicorn/prefer-string-trim-start-end": "error",
       "unicorn/prefer-ternary": "error",
       "unicorn/throw-new-error": "error",
+
+      // Prettier integration
+      "prettier/prettier": "error",
     },
     settings: {
       "import/resolver": {

@@ -8,12 +8,15 @@
     "@typescript-eslint/parser": "^8.44.1",
     "@yarnpkg/sdks": "^3.2.3",
     "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsdoc": "^60.4.0",
     "eslint-plugin-prefer-arrow": "^1.2.3",
+    "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-sonarjs": "^3.0.5",
     "eslint-plugin-unicorn": "^61.0.2",
+    "prettier": "^3.6.2",
     "typescript": "^5.9.2",
     "vitest": "3.2.4"
   },
@@ -29,7 +32,10 @@
     "test:watch": "vitest",
     "lint": "eslint src --ext .ts,.tsx",
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
-    "lint:check": "eslint src --ext .ts,.tsx --max-warnings 0"
+    "lint:check": "eslint src --ext .ts,.tsx --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:lint": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,md}\" && eslint src --ext .ts,.tsx --fix"
   },
   "type": "module"
 }
