@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
-import { describe, it, expect } from 'vitest';
-import { string, minLength, maxLength } from 'zod';
+import { describe, expect, it } from 'vitest';
+import { maxLength, minLength, string } from 'zod';
 
 import { parseUser } from './index';
 
@@ -23,9 +23,8 @@ it('REPL', () => {
 
   stringWithChecks.parse('foo');
 
-  const jwt = string().jwt();
-
-  jwt.parse(
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-  );
+  expect(() => stringWithChecks.parse('')).toThrowError();
+  expect(() =>
+    stringWithChecks.parse('this string is way too long')
+  ).toThrowError();
 });
