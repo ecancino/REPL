@@ -3,7 +3,11 @@
     "allow": [
       "Bash(npm test)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(yarn test:*)",
+      "Bash(yarn lint)",
+      "Bash(yarn format)",
+      "Bash(rm:*)"
     ],
     "deny": []
   }
