@@ -224,23 +224,42 @@ export default [
   },
   {
     ignores: [
+      // Dependencies
       "node_modules/",
+
+      // Build outputs
       "dist/",
       "build/",
       "*.js",
       "*.js.map",
+
+      // Config files
       "*.config.js",
       "*.config.ts",
       "vitest.config.ts",
+
+      // Generated files
       "coverage/",
       ".nyc_output/",
+
+      // IDE files
       ".vscode/",
       ".idea/",
+
+      // OS files
       ".DS_Store",
       "Thumbs.db",
+
+      // Logs
       "*.log",
       "logs/",
-      ".env*",
+
+      // Environment files
+      ".env",
+      ".env.local",
+      ".env.development.local",
+      ".env.test.local",
+      ".env.production.local",
     ],
   },
 ];

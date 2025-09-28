@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { wordFreq } from './wordFreq';
+import { regexToList, wordFreq } from './wordFreq';
 
 describe('wordFreq', () => {
   it('counts word frequencies correctly', () => {
@@ -192,5 +192,134 @@ describe('wordFreq', () => {
     expect(result.get('by')).toBe(5);
 
     expect(result.size).toBe(229);
+  });
+});
+
+describe('regexToList', () => {
+  it('extracts words using word boundary regex', () => {
+    const input = 'Hello world! This is a test.';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual(['Hello', 'world', 'This', 'is', 'a', 'test']);
+  });
+
+  it('extracts numbers using digit regex', () => {
+    const input = 'There are 123 items and 456 more.';
+    const result = regexToList(input, '\\d+');
+
+    expect(result).toEqual(['123', '456']);
+  });
+
+  it('extracts specific patterns', () => {
+    const input = 'Email me at test@example.com or user@domain.org';
+    const result = regexToList(input, '\\w+@\\w+\\.\\w+');
+
+    expect(result).toEqual(['test@example.com', 'user@domain.org']);
+  });
+
+  it('handles empty string', () => {
+    const input = '';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual([]);
+  });
+
+  it('handles no matches', () => {
+    const input = '!@#$%^&*()';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual([]);
+  });
+
+  it('extracts single characters', () => {
+    const input = 'a b c d e';
+    const result = regexToList(input, '\\w');
+
+    expect(result).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('handles overlapping matches with global flag', () => {
+    const input = 'aaabbb';
+    const result = regexToList(input, 'a+');
+
+    expect(result).toEqual(['aaa']);
+  });
+
+  it('extracts mixed alphanumeric patterns', () => {
+    const input = 'var1 test_case snake_case kebab-case';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual([
+      'var1',
+      'test_case',
+      'snake_case',
+      'kebab',
+      'case',
+    ]);
+  });
+
+  it('handles whitespace variations', () => {
+    const input = '  hello    world  \t\n  test  ';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual(['hello', 'world', 'test']);
+  });
+
+  it('extracts custom patterns', () => {
+    const input = 'Price: $12.99, Tax: $1.50, Total: $14.49';
+    const result = regexToList(input, '\\$\\d+\\.\\d+');
+
+    expect(result).toEqual(['$12.99', '$1.50', '$14.49']);
+  });
+
+  it('handles repeated patterns', () => {
+    const input = 'the the the quick quick brown';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual(['the', 'the', 'the', 'quick', 'quick', 'brown']);
+  });
+
+  it('extracts from complex text with punctuation', () => {
+    const input = "Hello, world! How are you? I'm fine.";
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual([
+      'Hello',
+      'world',
+      'How',
+      'are',
+      'you',
+      'I',
+      'm',
+      'fine',
+    ]);
+  });
+
+  it('handles case sensitivity in regex', () => {
+    const input = 'Hello HELLO hello World WORLD';
+    const result = regexToList(input, '[a-z]+');
+
+    expect(result).toEqual(['ello', 'hello', 'orld']);
+  });
+
+  it('extracts with custom boundary patterns', () => {
+    const input = 'item1, item2; item3: item4';
+    const result = regexToList(input, 'item\\d+');
+
+    expect(result).toEqual(['item1', 'item2', 'item3', 'item4']);
+  });
+
+  it('handles regex with quantifiers', () => {
+    const input = 'a aa aaa aaaa';
+    const result = regexToList(input, 'a{2,3}');
+
+    expect(result).toEqual(['aa', 'aaa', 'aaa']);
+  });
+
+  it('extracts unicode characters', () => {
+    const input = 'café naïve résumé';
+    const result = regexToList(input, '\\w+');
+
+    expect(result).toEqual(['caf', 'na', 've', 'r', 'sum']);
   });
 });
